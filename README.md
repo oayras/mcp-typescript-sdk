@@ -1,6 +1,6 @@
-npm build
+npm run build
 
-npx @modelcontextprotocol/inspector node dist/server.js
+npx @modelcontextprotocol/inspector node /Users/oayras/workspace/mcp/typescript-sdk/dist/server.js
 
 INSPECTOR
 
