@@ -2,6 +2,9 @@ import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mc
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import fetch from "node-fetch";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 // Create an MCP server
 const server = new McpServer({
@@ -30,7 +33,7 @@ server.registerTool(
     inputSchema: { city: z.string() }
   },
   async ({ city }) => {
-    const response = await fetch(`https://api.weatherapi.com/v1/current.json?key=${key}&q=${city}&aqi=no`);
+    const response = await fetch(`https://api.weatherapi.com/v1/current.json?key=${process.env.API_KEY}&q=${city}&aqi=no`);
     const data = await response.text();
     return {
       content: [{ type: "text", text: data }]
